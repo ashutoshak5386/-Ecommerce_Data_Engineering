@@ -251,7 +251,7 @@ olist-ecommerce-fabric/
     └── (raw source files are not committed)
 ```
 
-The notebook and image files shown above are the files to add from your Fabric workspace; they are not included in this starter pack yet.
+The three sanitized Fabric notebooks are included under `notebooks/`. The architecture and report images are placeholders to add when final screenshots are ready.
 
 ## Reproducing the project
 
@@ -275,7 +275,7 @@ Exact source paths, workspace configuration, and tenant settings can vary betwee
 
 ## Future improvements
 
-- Add exported Fabric notebooks and a versioned architecture/data-model diagram.
+- Add a versioned architecture/data-model diagram.
 - Add representative screenshots of the Fabric pipeline and Power BI report.
 - Add automated regression checks for row counts, keys, date relationships, and financial parity.
 - Parameterize source paths and environment-specific Lakehouse settings.
