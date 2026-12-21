@@ -35,21 +35,45 @@ This project demonstrates a practical lakehouse workflow that:
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A[Olist source CSV files] --> B[Bronze: raw Delta tables]
-    B --> C[Silver: cleaned and standardized Delta tables]
-    C --> D[Gold: fact and dimension tables]
-    D --> E[Direct Lake semantic model]
-    E --> F[Power BI analytics report]
+The architecture separates **pipeline orchestration** from the **Lakehouse data flow**. The pipeline runs the three notebooks sequentially, with each downstream activity dependent on the previous activity succeeding.
 
-    P[Fabric orchestration pipeline] -. runs .-> N1[01 Bronze ingestion notebook]
-    P -. on success .-> N2[02 Silver transformation notebook]
-    P -. on success .-> N3[03 Gold transformation notebook]
-    N1 --> B
-    N2 --> C
-    N3 --> D
-    D --> Q[Gold financial reconciliation audit]
+```mermaid
+flowchart LR
+    subgraph ORCH["Fabric orchestration pipeline"]
+        direction LR
+        BN["01 · Bronze ingestion"] -->|"On success"| SN["02 · Silver transformation"]
+        SN -->|"On success"| GN["03 · Gold transformation"]
+    end
+
+    subgraph LAKE["Lakehouse data flow"]
+        direction LR
+        SRC["Olist source CSV files"] --> BR["Bronze · raw Delta tables"]
+        BR --> SI["Silver · cleaned Delta tables"]
+        SI --> GO["Gold · fact and dimension tables"]
+        GO --> SEM["Direct Lake semantic model"]
+        SEM --> PBI["Power BI analytics report"]
+        GO --> AUD["Financial reconciliation audit"]
+    end
+
+    BN -. "ingests into" .-> BR
+    SN -. "transforms into" .-> SI
+    GN -. "builds" .-> GO
+
+    classDef source fill:#EAF2FF,stroke:#2563EB,color:#1E3A8A,stroke-width:1.5px
+    classDef bronze fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px
+    classDef silver fill:#E8F7F0,stroke:#059669,color:#064E3B,stroke-width:1.5px
+    classDef gold fill:#FFF3E0,stroke:#D97706,color:#78350F,stroke-width:1.5px
+    classDef analytics fill:#EEF2FF,stroke:#6366F1,color:#312E81,stroke-width:1.5px
+    classDef audit fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D,stroke-width:1.5px
+    classDef orchestration fill:#F1F5F9,stroke:#64748B,color:#0F172A,stroke-width:1.5px
+
+    class SRC source
+    class BR bronze
+    class SI silver
+    class GO gold
+    class SEM,PBI analytics
+    class AUD audit
+    class BN,SN,GN orchestration
 ```
 
 The Fabric pipeline `Olist_ETL_Orchestration_Pipeline` contains three notebook activities:
