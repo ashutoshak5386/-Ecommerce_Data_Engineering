@@ -37,7 +37,9 @@ This project demonstrates a practical lakehouse workflow that:
 
 The architecture separates **pipeline orchestration** from the **Lakehouse data flow**. The pipeline runs the three notebooks sequentially, with each downstream activity dependent on the previous activity succeeding.
 
-![Olist Microsoft Fabric architecture diagram](docs/architecture.svg)
+<p align="center">
+  <img src="docs/architecture.svg" alt="Olist Microsoft Fabric architecture" width="100%" />
+</p>
 
 <details>
 <summary>View editable Mermaid source</summary>
