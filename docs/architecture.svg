@@ -1,96 +1,174 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1630" viewBox="0 0 1000 1630" role="img" aria-labelledby="title desc">
-<title id="title">Olist E-commerce Data Platform — Microsoft Fabric Architecture</title>
-<desc id="desc">Vertical architecture showing sequential Fabric orchestration, Olist source data flowing through Bronze, Silver and Gold, then Direct Lake and Power BI, with a separate reconciliation audit.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260" role="img" aria-labelledby="title desc">
+<title id="title">Olist E-commerce Data Engineering Architecture</title>
+<desc id="desc">A systems-architecture illustration for the Olist Microsoft Fabric project. It shows sequential Bronze, Silver and Gold notebook orchestration, source CSV ingestion into a Bronze, Silver and Gold Lakehouse, Direct Lake and Power BI outputs, and a separate financial reconciliation audit.</desc>
 <defs>
-  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker>
-  <marker id="tealArrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#DCE4ED"/></pattern>
+  <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#1E293B" flood-opacity=".10"/></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker>
+  <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 z" fill="#3B82F6"/></marker>
+  <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 z" fill="#0F9D76"/></marker>
+  <marker id="arrow-amber" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 z" fill="#D69A32"/></marker>
   <style>
-    .title{font:700 29px 'Segoe UI',Arial,sans-serif;fill:#0F172A;letter-spacing:.4px}
-    .subtitle{font:400 17px 'Segoe UI',Arial,sans-serif;fill:#64748B}
-    .section{font:700 21px 'Segoe UI',Arial,sans-serif;fill:#1E293B;letter-spacing:.6px}
-    .note{font:400 15px 'Segoe UI',Arial,sans-serif;fill:#64748B}
-    .heading{font:700 21px 'Segoe UI',Arial,sans-serif;fill:#0F172A}
-    .detail{font:400 16px 'Segoe UI',Arial,sans-serif;fill:#334155}
-    .mono{font:600 15px Consolas,'Courier New',monospace;fill:#334155}
-    .step{font:700 13px 'Segoe UI',Arial,sans-serif;fill:#FFFFFF}
-    .edge{font:700 13px 'Segoe UI',Arial,sans-serif;fill:#475569;letter-spacing:.6px}
-    .edgeTeal{font:700 13px 'Segoe UI',Arial,sans-serif;fill:#0F766E;letter-spacing:.6px}
+    .h1{font:700 34px 'Segoe UI',Arial,sans-serif;fill:#172033;letter-spacing:.6px}
+    .subtitle{font:400 18px 'Segoe UI',Arial,sans-serif;fill:#64748B;letter-spacing:.2px}
+    .panel-title{font:700 19px 'Segoe UI',Arial,sans-serif;fill:#253247;letter-spacing:1px}
+    .panel-note{font:400 14px 'Segoe UI',Arial,sans-serif;fill:#718096}
+    .node-title{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#1E293B}
+    .node-sub{font:400 15px 'Segoe UI',Arial,sans-serif;fill:#475569}
+    .node-mono{font:600 13px Consolas,'Courier New',monospace;fill:#475569}
+    .small{font:400 13px 'Segoe UI',Arial,sans-serif;fill:#64748B}
+    .connector{font:700 12px 'Segoe UI',Arial,sans-serif;fill:#64748B;letter-spacing:.8px}
+    .connector-blue{font:700 12px 'Segoe UI',Arial,sans-serif;fill:#2563EB;letter-spacing:.8px}
+    .connector-green{font:700 12px 'Segoe UI',Arial,sans-serif;fill:#0F9D76;letter-spacing:.8px}
+    .connector-amber{font:700 12px 'Segoe UI',Arial,sans-serif;fill:#B7791F;letter-spacing:.8px}
+    .pill{font:700 12px 'Segoe UI',Arial,sans-serif;fill:#334155}
+    .foot{font:400 13px 'Segoe UI',Arial,sans-serif;fill:#64748B}
   </style>
 </defs>
-<rect width="1000" height="1630" fill="#F4F7FB"/>
-<rect x="0" y="0" width="1000" height="125" fill="#FFFFFF"/>
-<rect x="60" y="36" width="6" height="62" rx="3" fill="#2563EB"/>
-<text x="88" y="58" class="title">OLIST E-COMMERCE DATA PLATFORM</text>
-<text x="88" y="91" class="subtitle">MICROSOFT FABRIC · LAKEHOUSE ENGINEERING · DIRECT LAKE ANALYTICS</text>
-<line x1="60" y1="124" x2="940" y2="124" stroke="#D8E0E9" stroke-width="2"/>
-
-<rect x="55" y="155" width="890" height="515" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-<rect x="55" y="155" width="7" height="515" rx="3" fill="#334155"/>
-<text x="85" y="200" class="section">01 / FABRIC ORCHESTRATION PIPELINE</text>
-<text x="85" y="229" class="note">Olist_ETL_Orchestration_Pipeline · sequential execution on success</text>
-
-<rect x="145" y="260" width="710" height="95" rx="10" fill="#E7F4FC" stroke="#0284C7" stroke-width="2.5"/>
-<circle cx="190" cy="307" r="18" fill="#0369A1"/><text x="190" y="312" text-anchor="middle" class="step">01</text>
-<text x="230" y="298" class="heading">BRONZE INGESTION</text>
-<text x="230" y="329" class="mono">01_Bronze_Data_Ingestion</text>
-<path d="M500 357 V393" stroke="#0F766E" stroke-width="3" fill="none" marker-end="url(#tealArrow)"/>
-<text x="525" y="381" class="edgeTeal">ON SUCCESS</text>
-
-<rect x="145" y="405" width="710" height="95" rx="10" fill="#E9F7F1" stroke="#059669" stroke-width="2.5"/>
-<circle cx="190" cy="452" r="18" fill="#047857"/><text x="190" y="457" text-anchor="middle" class="step">02</text>
-<text x="230" y="443" class="heading">SILVER TRANSFORMATION</text>
-<text x="230" y="474" class="mono">02_Silver_Data_Transformation</text>
-<path d="M500 502 V538" stroke="#0F766E" stroke-width="3" fill="none" marker-end="url(#tealArrow)"/>
-<text x="525" y="526" class="edgeTeal">ON SUCCESS</text>
-
-<rect x="145" y="550" width="710" height="95" rx="10" fill="#FFF4E5" stroke="#D97706" stroke-width="2.5"/>
-<circle cx="190" cy="597" r="18" fill="#B45309"/><text x="190" y="602" text-anchor="middle" class="step">03</text>
-<text x="230" y="588" class="heading">GOLD TRANSFORMATION</text>
-<text x="230" y="619" class="mono">03_Gold_Data</text>
-
-<rect x="55" y="705" width="890" height="895" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-<rect x="55" y="705" width="7" height="895" rx="3" fill="#2563EB"/>
-<text x="85" y="750" class="section">02 / LAKEHOUSE DATA FLOW</text>
-<text x="85" y="779" class="note">Olist source data refined through the Medallion architecture</text>
-
-<rect x="170" y="815" width="660" height="85" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
-<text x="500" y="850" text-anchor="middle" class="heading">OLIST SOURCE DATA</text>
-<text x="500" y="878" text-anchor="middle" class="detail">9 CSV datasets</text>
-<path d="M500 903 V934" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<text x="530" y="924" class="edge">INGEST</text>
-
-<rect x="170" y="945" width="660" height="85" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
-<text x="500" y="980" text-anchor="middle" class="heading">BRONZE LAYER</text>
-<text x="500" y="1008" text-anchor="middle" class="detail">Raw Delta tables · source-aligned data</text>
-<path d="M500 1033 V1064" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<text x="530" y="1054" class="edge">CLEAN &amp; STANDARDIZE</text>
-
-<rect x="170" y="1075" width="660" height="85" rx="10" fill="#E8F7F0" stroke="#059669" stroke-width="2.5"/>
-<text x="500" y="1110" text-anchor="middle" class="heading">SILVER LAYER</text>
-<text x="500" y="1138" text-anchor="middle" class="detail">Cleaned and standardized Delta tables</text>
-<path d="M500 1163 V1194" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<text x="530" y="1184" class="edge">TRANSFORM &amp; MODEL</text>
-
-<rect x="170" y="1205" width="660" height="85" rx="10" fill="#FFF3E0" stroke="#D97706" stroke-width="2.5"/>
-<text x="500" y="1240" text-anchor="middle" class="heading">GOLD LAYER</text>
-<text x="500" y="1268" text-anchor="middle" class="detail">Analytics-ready fact and dimension tables</text>
-
-<path d="M500 1293 V1320 H280 V1340" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<path d="M500 1320 H720 V1340" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<text x="280" y="1331" text-anchor="middle" class="edge">SERVE</text>
-<text x="720" y="1331" text-anchor="middle" class="edge">RECONCILE</text>
-
-<rect x="90" y="1350" width="380" height="92" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
-<text x="280" y="1387" text-anchor="middle" class="heading">DIRECT LAKE</text>
-<text x="280" y="1416" text-anchor="middle" class="detail">10 tables · 19 relationships · DAX</text>
-
-<rect x="530" y="1350" width="380" height="92" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
-<text x="720" y="1387" text-anchor="middle" class="heading">FINANCIAL AUDIT</text>
-<text x="720" y="1416" text-anchor="middle" class="detail">303 source-level exceptions preserved</text>
-
-<path d="M280 1445 V1480" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-<text x="312" y="1468" class="edge">REPORT</text>
-<rect x="90" y="1495" width="380" height="88" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
-<text x="280" y="1530" text-anchor="middle" class="heading">POWER BI REPORT</text>
-<text x="280" y="1558" text-anchor="middle" class="detail">Executive Overview</text>
+<rect width="1800" height="1260" fill="#FBFCFE"/>
+<rect width="1800" height="1260" fill="url(#dots)" opacity=".62"/>
+<rect x="0" y="0" width="1800" height="126" fill="#FFFFFF" opacity=".97"/>
+<rect x="72" y="34" width="7" height="62" rx="3.5" fill="#3B82F6"/>
+<text x="104" y="61" class="h1">OLIST E-COMMERCE DATA PLATFORM</text>
+<text x="104" y="91" class="subtitle">MICROSOFT FABRIC  ·  LAKEHOUSE ENGINEERING  ·  DIRECT LAKE ANALYTICS</text>
+<text x="1728" y="58" text-anchor="end" class="panel-title">SOLUTION ARCHITECTURE</text>
+<text x="1728" y="85" text-anchor="end" class="panel-note">BRONZE → SILVER → GOLD</text>
+<line x1="72" y1="126" x2="1728" y2="126" stroke="#D9E1EA" stroke-width="1.5"/>
+<rect x="72" y="158" width="1656" height="252" rx="22" fill="#EAF3FF" fill-opacity=".78" stroke="#9DC3F5" stroke-width="2"/>
+<rect x="96" y="139" width="330" height="38" rx="11" fill="#3B82F6"/>
+<text x="116" y="165" font-family="Segoe UI,Arial" font-size="18" font-weight="700" fill="#FFFFFF">FABRIC ORCHESTRATION</text>
+<text x="112" y="203" class="panel-note">Olist_ETL_Orchestration_Pipeline  ·  notebook activities execute sequentially after success</text>
+<g filter="url(#shadow)">
+  <rect x="150" y="235" width="410" height="126" rx="14" fill="#FFFFFF" stroke="#B9C9DC" stroke-width="1.7"/>
+  <rect x="150" y="235" width="410" height="7" rx="3.5" fill="#2995D6"/>
+  <rect x="620" y="235" width="510" height="126" rx="14" fill="#FFFFFF" stroke="#B9C9DC" stroke-width="1.7"/>
+  <rect x="620" y="235" width="510" height="7" rx="3.5" fill="#159B78"/>
+  <rect x="1190" y="235" width="460" height="126" rx="14" fill="#FFFFFF" stroke="#B9C9DC" stroke-width="1.7"/>
+  <rect x="1190" y="235" width="460" height="7" rx="3.5" fill="#D69A32"/>
+</g>
+<g transform="translate(178 266)">
+  <rect x="0" y="0" width="48" height="43" rx="6" fill="#EFF7FD" stroke="#2995D6" stroke-width="1.7"/>
+  <path d="M0 11 H48" stroke="#2995D6" stroke-width="1.5"/>
+  <circle cx="8" cy="6" r="2" fill="#2995D6"/><circle cx="15" cy="6" r="2" fill="#2995D6"/>
+  <path d="M17 23 L11 29 L17 35 M31 23 L37 29 L31 35" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(648 266)">
+  <rect x="0" y="0" width="48" height="43" rx="6" fill="#EEF9F5" stroke="#159B78" stroke-width="1.7"/>
+  <path d="M0 11 H48" stroke="#159B78" stroke-width="1.5"/>
+  <circle cx="8" cy="6" r="2" fill="#159B78"/><circle cx="15" cy="6" r="2" fill="#159B78"/>
+  <path d="M17 23 L11 29 L17 35 M31 23 L37 29 L31 35" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1218 266)">
+  <rect x="0" y="0" width="48" height="43" rx="6" fill="#FFF8ED" stroke="#D69A32" stroke-width="1.7"/>
+  <path d="M0 11 H48" stroke="#D69A32" stroke-width="1.5"/>
+  <circle cx="8" cy="6" r="2" fill="#D69A32"/><circle cx="15" cy="6" r="2" fill="#D69A32"/>
+  <path d="M17 23 L11 29 L17 35 M31 23 L37 29 L31 35" fill="none" stroke="#B7791F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="244" y="282" class="node-title">01 · BRONZE INGESTION</text>
+<text x="244" y="311" class="node-mono">01_Bronze_Data_Ingestion</text>
+<text x="178" y="340" class="node-sub">Loads nine source CSV datasets</text>
+<text x="714" y="282" class="node-title">02 · SILVER TRANSFORMATION</text>
+<text x="714" y="311" class="node-mono">02_Silver_Data_Transformation</text>
+<text x="648" y="340" class="node-sub">Cleans, standardizes and validates records</text>
+<text x="1284" y="282" class="node-title">03 · GOLD TRANSFORMATION</text>
+<text x="1284" y="311" class="node-mono">03_Gold_Data</text>
+<text x="1218" y="340" class="node-sub">Builds analytics-ready facts and dimensions</text>
+<path d="M570 299 H610" fill="none" stroke="#0F9D76" stroke-width="3" marker-end="url(#arrow-green)"/>
+<text x="590" y="280" text-anchor="middle" class="connector-green">ON SUCCESS</text>
+<path d="M1140 299 H1180" fill="none" stroke="#0F9D76" stroke-width="3" marker-end="url(#arrow-green)"/>
+<text x="1160" y="280" text-anchor="middle" class="connector-green">ON SUCCESS</text>
+<rect x="72" y="464" width="1656" height="420" rx="22" fill="#FFFFFF" fill-opacity=".94" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="96" y="445" width="320" height="38" rx="11" fill="#64748B"/>
+<text x="116" y="471" font-family="Segoe UI,Arial" font-size="18" font-weight="700" fill="#FFFFFF">LAKEHOUSE / MEDALLION</text>
+<text x="112" y="512" class="panel-note">Source data is refined through three Delta Lake layers before analytical consumption</text>
+<g filter="url(#shadow)">
+  <rect x="112" y="568" width="320" height="218" rx="16" fill="#FFFFFF" stroke="#AFC3D9" stroke-width="1.7"/>
+  <rect x="480" y="568" width="320" height="218" rx="16" fill="#FFFFFF" stroke="#69B7E6" stroke-width="1.9"/>
+  <rect x="848" y="568" width="320" height="218" rx="16" fill="#FFFFFF" stroke="#67BEA2" stroke-width="1.9"/>
+  <rect x="1216" y="568" width="320" height="218" rx="16" fill="#FFFFFF" stroke="#D9B36C" stroke-width="1.9"/>
+</g>
+<rect x="112" y="568" width="320" height="8" rx="4" fill="#64748B"/>
+<rect x="480" y="568" width="320" height="8" rx="4" fill="#2995D6"/>
+<rect x="848" y="568" width="320" height="8" rx="4" fill="#159B78"/>
+<rect x="1216" y="568" width="320" height="8" rx="4" fill="#D69A32"/>
+<g transform="translate(240 606)">
+  <rect x="-33" y="-23" width="55" height="68" rx="5" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <path d="M8 -23 V-8 H22" fill="none" stroke="#3B82F6" stroke-width="2"/>
+  <path d="M-21 0 H10 M-21 12 H10 M-21 24 H5" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+  <rect x="-19" y="-14" width="18" height="10" rx="2" fill="#BFDBFE"/>
+</g>
+<g transform="translate(640 630)">
+  <path d="M-38 -19 C-38 -38 38 -38 38 -19 V36 C38 55 -38 55 -38 36 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.4"/>
+  <ellipse cx="0" cy="-19" rx="38" ry="14" fill="#F5FBFF" stroke="#0284C7" stroke-width="2.4"/>
+  <path d="M-38 4 C-38 22 38 22 38 4 M-38 22 C-38 40 38 40 38 22" fill="none" stroke="#38A5DA" stroke-width="2"/>
+</g>
+<g transform="translate(1008 630)">
+  <path d="M-38 -19 C-38 -38 38 -38 38 -19 V36 C38 55 -38 55 -38 36 Z" fill="#E8F7F0" stroke="#159B78" stroke-width="2.4"/>
+  <ellipse cx="0" cy="-19" rx="38" ry="14" fill="#F5FCF8" stroke="#159B78" stroke-width="2.4"/>
+  <path d="M-38 4 C-38 22 38 22 38 4 M-38 22 C-38 40 38 40 38 22" fill="none" stroke="#38AE8D" stroke-width="2"/>
+</g>
+<g transform="translate(1376 630)">
+  <rect x="-42" y="-31" width="84" height="63" rx="6" fill="#FFF7E8" stroke="#D69A32" stroke-width="2.3"/>
+  <rect x="-31" y="-19" width="26" height="18" rx="3" fill="#FDE7BB" stroke="#D69A32" stroke-width="1.5"/>
+  <rect x="6" y="-19" width="26" height="18" rx="3" fill="#FDE7BB" stroke="#D69A32" stroke-width="1.5"/>
+  <rect x="-31" y="10" width="26" height="12" rx="3" fill="#FDE7BB" stroke="#D69A32" stroke-width="1.5"/>
+  <rect x="6" y="10" width="26" height="12" rx="3" fill="#FDE7BB" stroke="#D69A32" stroke-width="1.5"/>
+  <path d="M-5 -10 H6 M-18 -1 V10 M19 -1 V10 M-5 16 H6" stroke="#B7791F" stroke-width="1.7" fill="none"/>
+</g>
+<text x="272" y="710" text-anchor="middle" class="node-title">SOURCE DATA</text>
+<text x="272" y="739" text-anchor="middle" class="node-sub">9 Olist CSV datasets</text>
+<text x="272" y="764" text-anchor="middle" class="node-mono">orders · items · payments · ...</text>
+<text x="640" y="710" text-anchor="middle" class="node-title">BRONZE</text>
+<text x="640" y="739" text-anchor="middle" class="node-sub">Raw Delta tables</text>
+<text x="640" y="764" text-anchor="middle" class="node-mono">bronze_*</text>
+<text x="1008" y="710" text-anchor="middle" class="node-title">SILVER</text>
+<text x="1008" y="739" text-anchor="middle" class="node-sub">Cleaned and standardized</text>
+<text x="1008" y="764" text-anchor="middle" class="node-mono">silver_*</text>
+<text x="1376" y="710" text-anchor="middle" class="node-title">GOLD</text>
+<text x="1376" y="739" text-anchor="middle" class="node-sub">Fact and dimension tables</text>
+<text x="1376" y="764" text-anchor="middle" class="node-mono">Power BI-ready tables</text>
+<path d="M442 678 H470" stroke="#94A3B8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M810 678 H838" stroke="#94A3B8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M1178 678 H1206" stroke="#94A3B8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M355 410 V526 H640 V556" stroke="#72A9E9" stroke-width="2.4" stroke-dasharray="7 7" fill="none" marker-end="url(#arrow-blue)"/>
+<path d="M875 410 V536 H1008 V556" stroke="#72BFA7" stroke-width="2.4" stroke-dasharray="7 7" fill="none" marker-end="url(#arrow-green)"/>
+<path d="M1420 410 V526 H1376 V556" stroke="#D6A64F" stroke-width="2.4" stroke-dasharray="7 7" fill="none" marker-end="url(#arrow-amber)"/>
+<rect x="538" y="520" width="93" height="24" rx="7" fill="#EAF3FF"/><text x="584" y="537" text-anchor="middle" class="pill">WRITES</text>
+<rect x="954" y="520" width="108" height="24" rx="7" fill="#E8F7F0"/><text x="1008" y="537" text-anchor="middle" class="pill">TRANSFORMS</text>
+<rect x="1322" y="520" width="108" height="24" rx="7" fill="#FFF3E0"/><text x="1376" y="537" text-anchor="middle" class="pill">BUILDS</text>
+<rect x="72" y="936" width="1656" height="284" rx="22" fill="#F7F8FC" fill-opacity=".96" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="96" y="917" width="315" height="38" rx="11" fill="#64748B"/>
+<text x="116" y="943" font-family="Segoe UI,Arial" font-size="18" font-weight="700" fill="#FFFFFF">ANALYTICS &amp; DATA QUALITY</text>
+<path d="M1376 788 V872 H520 V1013" stroke="#64748B" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<path d="M1376 872 H1290 V1013" stroke="#D69A32" stroke-width="2.6" fill="none" marker-end="url(#arrow-amber)"/>
+<text x="744" y="861" class="connector">SERVE</text>
+<text x="1322" y="898" class="connector-amber">RECONCILE</text>
+<g filter="url(#shadow)">
+  <rect x="190" y="1000" width="650" height="104" rx="15" fill="#FFFFFF" stroke="#9AAAEF" stroke-width="1.8"/>
+  <rect x="950" y="1000" width="650" height="104" rx="15" fill="#FFFFFF" stroke="#E2B96D" stroke-width="1.8"/>
+  <rect x="190" y="1134" width="650" height="70" rx="14" fill="#F0F5FF" stroke="#9AAAEF" stroke-width="1.8"/>
+</g>
+<g transform="translate(250 1048)">
+  <circle cx="0" cy="0" r="10" fill="#6366F1"/><circle cx="46" cy="-17" r="9" fill="#818CF8"/><circle cx="49" cy="27" r="9" fill="#818CF8"/><circle cx="-42" cy="25" r="9" fill="#818CF8"/>
+  <path d="M8 -4 L37 -14 M8 5 L40 24 M-7 8 L-35 21" stroke="#6366F1" stroke-width="3"/>
+</g>
+<text x="330" y="1038" class="node-title">DIRECT LAKE SEMANTIC MODEL</text>
+<text x="330" y="1067" class="node-sub">10 tables · 19 relationships · DAX measures</text>
+<text x="330" y="1091" class="node-mono">Olist_Ecommerce_Semantic_Model</text>
+<g transform="translate(1012 1038)">
+  <rect x="-20" y="-13" width="42" height="53" rx="5" fill="#FFF7E8" stroke="#D69A32" stroke-width="2"/>
+  <rect x="-9" y="-21" width="20" height="13" rx="5" fill="#F6D89F" stroke="#D69A32" stroke-width="1.5"/>
+  <path d="M-10 5 L-5 10 L5 -1 M-10 23 H12" stroke="#B7791F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</g>
+<text x="1070" y="1038" class="node-title">FINANCIAL RECONCILIATION AUDIT</text>
+<text x="1070" y="1067" class="node-sub">303 distinct source-level exceptions preserved</text>
+<text x="1070" y="1091" class="node-mono">gold_audit_order_financial_reconciliation</text>
+<path d="M515 1106 V1124" stroke="#6366F1" stroke-width="2.8" fill="none" marker-end="url(#arrow-blue)"/>
+<g transform="translate(232 1155)">
+  <rect x="0" y="0" width="34" height="28" rx="4" fill="#EAF2FF" stroke="#6366F1" stroke-width="1.6"/>
+  <path d="M6 21 L13 14 L19 17 L28 7" fill="none" stroke="#3B82F6" stroke-width="2.4"/>
+</g>
+<text x="285" y="1163" class="node-title" font-size="18">POWER BI EXECUTIVE OVERVIEW</text>
+<text x="285" y="1188" class="small">KPIs · Monthly revenue · Delivery · Product category · Customer geography</text>
+<text x="900" y="1244" text-anchor="middle" class="foot">MICROSOFT FABRIC  ·  ONELAKE  ·  DELTA LAKE  ·  PYSPARK  ·  DIRECT LAKE  ·  POWER BI</text>
 </svg>
