@@ -37,6 +37,11 @@ This project demonstrates a practical lakehouse workflow that:
 
 The architecture separates **pipeline orchestration** from the **Lakehouse data flow**. The pipeline runs the three notebooks sequentially, with each downstream activity dependent on the previous activity succeeding.
 
+![Olist Microsoft Fabric architecture diagram](docs/architecture.svg)
+
+<details>
+<summary>View editable Mermaid source</summary>
+
 ```mermaid
 flowchart LR
     subgraph ORCH["Fabric orchestration pipeline"]
@@ -75,6 +80,8 @@ flowchart LR
     class AUD audit
     class BN,SN,GN orchestration
 ```
+
+</details>
 
 The Fabric pipeline `Olist_ETL_Orchestration_Pipeline` contains three notebook activities:
 
