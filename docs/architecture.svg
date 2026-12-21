@@ -1,154 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
-<title id="title">Olist e-commerce data platform architecture</title>
-<desc id="desc">Enterprise architecture diagram for the Olist Microsoft Fabric project. The Fabric pipeline runs Bronze, Silver and Gold notebooks sequentially. Olist CSV files flow through the Bronze, Silver and Gold Lakehouse layers into a Direct Lake semantic model and Power BI report. Gold also feeds a financial reconciliation audit.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1630" viewBox="0 0 1000 1630" role="img" aria-labelledby="title desc">
+<title id="title">Olist E-commerce Data Platform — Microsoft Fabric Architecture</title>
+<desc id="desc">Vertical architecture showing sequential Fabric orchestration, Olist source data flowing through Bronze, Silver and Gold, then Direct Lake and Power BI, with a separate reconciliation audit.</desc>
 <defs>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L9 5 L0 10 z" fill="#64748B"/></marker>
-  <marker id="arrowDark" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L9 5 L0 10 z" fill="#334155"/></marker>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker>
+  <marker id="tealArrow" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
   <style>
-    .h1{font:700 30px 'Segoe UI',Arial,sans-serif;fill:#0F172A;letter-spacing:.7px}
-    .sub{font:400 16px 'Segoe UI',Arial,sans-serif;fill:#64748B;letter-spacing:.25px}
-    .lane{font:700 17px 'Segoe UI',Arial,sans-serif;fill:#1E293B;letter-spacing:1.25px}
-    .laneNote{font:400 13px 'Segoe UI',Arial,sans-serif;fill:#64748B}
-    .cardHead{font:700 17px 'Segoe UI',Arial,sans-serif;fill:#0F172A;letter-spacing:.25px}
-    .cardSub{font:400 14px 'Segoe UI',Arial,sans-serif;fill:#475569}
-    .mono{font:600 12px Consolas,'Courier New',monospace;fill:#334155}
-    .edge{font:600 11px 'Segoe UI',Arial,sans-serif;fill:#64748B;letter-spacing:.75px}
-    .stageNo{font:700 12px 'Segoe UI',Arial,sans-serif;fill:#FFFFFF}
-    .foot{font:400 13px 'Segoe UI',Arial,sans-serif;fill:#64748B}
+    .title{font:700 29px 'Segoe UI',Arial,sans-serif;fill:#0F172A;letter-spacing:.4px}
+    .subtitle{font:400 17px 'Segoe UI',Arial,sans-serif;fill:#64748B}
+    .section{font:700 21px 'Segoe UI',Arial,sans-serif;fill:#1E293B;letter-spacing:.6px}
+    .note{font:400 15px 'Segoe UI',Arial,sans-serif;fill:#64748B}
+    .heading{font:700 21px 'Segoe UI',Arial,sans-serif;fill:#0F172A}
+    .detail{font:400 16px 'Segoe UI',Arial,sans-serif;fill:#334155}
+    .mono{font:600 15px Consolas,'Courier New',monospace;fill:#334155}
+    .step{font:700 13px 'Segoe UI',Arial,sans-serif;fill:#FFFFFF}
+    .edge{font:700 13px 'Segoe UI',Arial,sans-serif;fill:#475569;letter-spacing:.6px}
+    .edgeTeal{font:700 13px 'Segoe UI',Arial,sans-serif;fill:#0F766E;letter-spacing:.6px}
   </style>
 </defs>
+<rect width="1000" height="1630" fill="#F4F7FB"/>
+<rect x="0" y="0" width="1000" height="125" fill="#FFFFFF"/>
+<rect x="60" y="36" width="6" height="62" rx="3" fill="#2563EB"/>
+<text x="88" y="58" class="title">OLIST E-COMMERCE DATA PLATFORM</text>
+<text x="88" y="91" class="subtitle">MICROSOFT FABRIC · LAKEHOUSE ENGINEERING · DIRECT LAKE ANALYTICS</text>
+<line x1="60" y1="124" x2="940" y2="124" stroke="#D8E0E9" stroke-width="2"/>
 
-<!-- Canvas and heading -->
-<rect width="1600" height="1080" fill="#F3F6FA"/>
-<rect x="0" y="0" width="1600" height="126" fill="#FFFFFF"/>
-<rect x="64" y="42" width="5" height="54" fill="#2563EB"/>
-<text x="88" y="61" class="h1">OLIST E-COMMERCE DATA PLATFORM</text>
-<text x="88" y="91" class="sub">MICROSOFT FABRIC  /  LAKEHOUSE ENGINEERING  /  DIRECT LAKE ANALYTICS</text>
-<text x="1536" y="62" text-anchor="end" class="lane">SOLUTION ARCHITECTURE</text>
-<text x="1536" y="88" text-anchor="end" class="laneNote">BRONZE → SILVER → GOLD</text>
-<line x1="64" y1="125" x2="1536" y2="125" stroke="#D8E0E9" stroke-width="1.5"/>
+<rect x="55" y="155" width="890" height="515" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="55" y="155" width="7" height="515" rx="3" fill="#334155"/>
+<text x="85" y="200" class="section">01 / FABRIC ORCHESTRATION PIPELINE</text>
+<text x="85" y="229" class="note">Olist_ETL_Orchestration_Pipeline · sequential execution on success</text>
 
-<!-- Orchestration lane -->
-<rect x="64" y="154" width="1472" height="274" rx="4" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1.5"/>
-<rect x="64" y="154" width="6" height="274" fill="#334155"/>
-<text x="92" y="194" class="lane">01  /  WORKLOAD ORCHESTRATION</text>
-<text x="92" y="218" class="laneNote">Fabric pipeline · Olist_ETL_Orchestration_Pipeline · sequential execution with success dependencies</text>
+<rect x="145" y="260" width="710" height="95" rx="10" fill="#E7F4FC" stroke="#0284C7" stroke-width="2.5"/>
+<circle cx="190" cy="307" r="18" fill="#0369A1"/><text x="190" y="312" text-anchor="middle" class="step">01</text>
+<text x="230" y="298" class="heading">BRONZE INGESTION</text>
+<text x="230" y="329" class="mono">01_Bronze_Data_Ingestion</text>
+<path d="M500 357 V393" stroke="#0F766E" stroke-width="3" fill="none" marker-end="url(#tealArrow)"/>
+<text x="525" y="381" class="edgeTeal">ON SUCCESS</text>
 
-<!-- notebook nodes -->
-<rect x="285" y="258" width="230" height="94" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
-<rect x="285" y="258" width="230" height="5" fill="#0284C7"/>
-<circle cx="310" cy="286" r="13" fill="#334155"/><text x="310" y="290" text-anchor="middle" class="stageNo">01</text>
-<text x="334" y="291" class="cardHead">BRONZE INGESTION</text>
-<text x="310" y="319" class="mono">01_Bronze_Data_Ingestion</text>
-<text x="310" y="339" class="cardSub">CSV → raw Delta tables</text>
+<rect x="145" y="405" width="710" height="95" rx="10" fill="#E9F7F1" stroke="#059669" stroke-width="2.5"/>
+<circle cx="190" cy="452" r="18" fill="#047857"/><text x="190" y="457" text-anchor="middle" class="step">02</text>
+<text x="230" y="443" class="heading">SILVER TRANSFORMATION</text>
+<text x="230" y="474" class="mono">02_Silver_Data_Transformation</text>
+<path d="M500 502 V538" stroke="#0F766E" stroke-width="3" fill="none" marker-end="url(#tealArrow)"/>
+<text x="525" y="526" class="edgeTeal">ON SUCCESS</text>
 
-<path d="M525 305 H625" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arrowDark)"/>
-<text x="575" y="284" text-anchor="middle" class="edge">ON SUCCESS</text>
+<rect x="145" y="550" width="710" height="95" rx="10" fill="#FFF4E5" stroke="#D97706" stroke-width="2.5"/>
+<circle cx="190" cy="597" r="18" fill="#B45309"/><text x="190" y="602" text-anchor="middle" class="step">03</text>
+<text x="230" y="588" class="heading">GOLD TRANSFORMATION</text>
+<text x="230" y="619" class="mono">03_Gold_Data</text>
 
-<rect x="645" y="258" width="250" height="94" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
-<rect x="645" y="258" width="250" height="5" fill="#0F766E"/>
-<circle cx="670" cy="286" r="13" fill="#334155"/><text x="670" y="290" text-anchor="middle" class="stageNo">02</text>
-<text x="694" y="291" class="cardHead">SILVER TRANSFORMATION</text>
-<text x="670" y="319" class="mono">02_Silver_Data_Transformation</text>
-<text x="670" y="339" class="cardSub">Cleanse · standardize · validate</text>
+<rect x="55" y="705" width="890" height="895" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="55" y="705" width="7" height="895" rx="3" fill="#2563EB"/>
+<text x="85" y="750" class="section">02 / LAKEHOUSE DATA FLOW</text>
+<text x="85" y="779" class="note">Olist source data refined through the Medallion architecture</text>
 
-<path d="M905 305 H1005" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arrowDark)"/>
-<text x="955" y="284" text-anchor="middle" class="edge">ON SUCCESS</text>
+<rect x="170" y="815" width="660" height="85" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+<text x="500" y="850" text-anchor="middle" class="heading">OLIST SOURCE DATA</text>
+<text x="500" y="878" text-anchor="middle" class="detail">9 CSV datasets</text>
+<path d="M500 903 V934" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="530" y="924" class="edge">INGEST</text>
 
-<rect x="1025" y="258" width="230" height="94" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
-<rect x="1025" y="258" width="230" height="5" fill="#B7791F"/>
-<circle cx="1050" cy="286" r="13" fill="#334155"/><text x="1050" y="290" text-anchor="middle" class="stageNo">03</text>
-<text x="1074" y="291" class="cardHead">GOLD TRANSFORMATION</text>
-<text x="1050" y="319" class="mono">03_Gold_Data</text>
-<text x="1050" y="339" class="cardSub">Fact &amp; dimension model</text>
+<rect x="170" y="945" width="660" height="85" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+<text x="500" y="980" text-anchor="middle" class="heading">BRONZE LAYER</text>
+<text x="500" y="1008" text-anchor="middle" class="detail">Raw Delta tables · source-aligned data</text>
+<path d="M500 1033 V1064" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="530" y="1054" class="edge">CLEAN &amp; STANDARDIZE</text>
 
-<!-- notebook-to-layer lineage -->
-<path d="M400 353 V579" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#arrow)"/>
-<path d="M770 353 V579" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#arrow)"/>
-<path d="M1140 353 V579" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#arrow)"/>
-<text x="415" y="457" class="edge">WRITES</text>
-<text x="785" y="457" class="edge">BUILDS</text>
-<text x="1155" y="457" class="edge">BUILDS</text>
+<rect x="170" y="1075" width="660" height="85" rx="10" fill="#E8F7F0" stroke="#059669" stroke-width="2.5"/>
+<text x="500" y="1110" text-anchor="middle" class="heading">SILVER LAYER</text>
+<text x="500" y="1138" text-anchor="middle" class="detail">Cleaned and standardized Delta tables</text>
+<path d="M500 1163 V1194" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="530" y="1184" class="edge">TRANSFORM &amp; MODEL</text>
 
-<!-- Data architecture lane -->
-<rect x="64" y="462" width="1472" height="548" rx="4" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1.5"/>
-<rect x="64" y="462" width="6" height="548" fill="#2563EB"/>
-<text x="92" y="503" class="lane">02  /  LAKEHOUSE DATA &amp; CONSUMPTION</text>
-<text x="92" y="527" class="laneNote">Source ingestion, medallion refinement, dimensional serving and business intelligence</text>
+<rect x="170" y="1205" width="660" height="85" rx="10" fill="#FFF3E0" stroke="#D97706" stroke-width="2.5"/>
+<text x="500" y="1240" text-anchor="middle" class="heading">GOLD LAYER</text>
+<text x="500" y="1268" text-anchor="middle" class="detail">Analytics-ready fact and dimension tables</text>
 
-<!-- Primary flow cards -->
-<rect x="85" y="598" width="190" height="132" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
-<rect x="85" y="598" width="190" height="5" fill="#64748B"/>
-<text x="105" y="635" class="edge">SOURCE SYSTEM</text>
-<text x="105" y="667" class="cardHead">OLIST DATASET</text>
-<text x="105" y="694" class="cardSub">9 source CSV files</text>
-<text x="105" y="714" class="mono">orders · items · payments …</text>
+<path d="M500 1293 V1320 H280 V1340" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M500 1320 H720 V1340" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="280" y="1331" text-anchor="middle" class="edge">SERVE</text>
+<text x="720" y="1331" text-anchor="middle" class="edge">RECONCILE</text>
 
-<path d="M285 664 H319" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowDark)"/>
-<text x="302" y="642" text-anchor="middle" class="edge">INGEST</text>
+<rect x="90" y="1350" width="380" height="92" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
+<text x="280" y="1387" text-anchor="middle" class="heading">DIRECT LAKE</text>
+<text x="280" y="1416" text-anchor="middle" class="detail">10 tables · 19 relationships · DAX</text>
 
-<rect x="330" y="598" width="190" height="132" rx="3" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<rect x="330" y="598" width="190" height="5" fill="#0284C7"/>
-<text x="350" y="635" class="edge">MEDALLION / 01</text>
-<text x="350" y="667" class="cardHead">BRONZE</text>
-<text x="350" y="694" class="cardSub">Raw Delta tables</text>
-<text x="350" y="714" class="mono">bronze_*</text>
+<rect x="530" y="1350" width="380" height="92" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+<text x="720" y="1387" text-anchor="middle" class="heading">FINANCIAL AUDIT</text>
+<text x="720" y="1416" text-anchor="middle" class="detail">303 source-level exceptions preserved</text>
 
-<path d="M530 664 H564" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowDark)"/>
-<text x="547" y="642" text-anchor="middle" class="edge">REFINE</text>
-
-<rect x="575" y="598" width="190" height="132" rx="3" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
-<rect x="575" y="598" width="190" height="5" fill="#0F766E"/>
-<text x="595" y="635" class="edge">MEDALLION / 02</text>
-<text x="595" y="667" class="cardHead">SILVER</text>
-<text x="595" y="694" class="cardSub">Cleaned &amp; standardized</text>
-<text x="595" y="714" class="mono">silver_*</text>
-
-<path d="M775 664 H809" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowDark)"/>
-<text x="792" y="642" text-anchor="middle" class="edge">MODEL</text>
-
-<rect x="820" y="598" width="215" height="132" rx="3" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.6"/>
-<rect x="820" y="598" width="215" height="5" fill="#B7791F"/>
-<text x="840" y="635" class="edge">MEDALLION / 03</text>
-<text x="840" y="667" class="cardHead">GOLD</text>
-<text x="840" y="694" class="cardSub">Analytics-ready model</text>
-<text x="840" y="714" class="mono">Fact tables · dimensions</text>
-
-<path d="M1045 664 H1084" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowDark)"/>
-<text x="1064" y="642" text-anchor="middle" class="edge">SERVE</text>
-
-<rect x="1095" y="598" width="205" height="132" rx="3" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
-<rect x="1095" y="598" width="205" height="5" fill="#475569"/>
-<text x="1115" y="635" class="edge">SEMANTIC LAYER</text>
-<text x="1115" y="667" class="cardHead">DIRECT LAKE</text>
-<text x="1115" y="694" class="cardSub">10 tables · 19 relationships</text>
-<text x="1115" y="714" class="mono">DAX measures</text>
-
-<path d="M1310 664 H1344" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrowDark)"/>
-<text x="1327" y="642" text-anchor="middle" class="edge">REPORT</text>
-
-<rect x="1355" y="598" width="160" height="132" rx="3" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
-<rect x="1355" y="598" width="160" height="5" fill="#2563EB"/>
-<text x="1375" y="635" class="edge">CONSUMPTION</text>
-<text x="1375" y="667" class="cardHead">POWER BI</text>
-<text x="1375" y="694" class="cardSub">Executive report</text>
-<text x="1375" y="714" class="mono">KPIs · trends · analysis</text>
-
-<!-- Gold quality branch -->
-<path d="M927 731 V795 H1035" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
-<rect x="1050" y="770" width="465" height="112" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
-<rect x="1050" y="770" width="5" height="112" fill="#64748B"/>
-<text x="1075" y="803" class="edge">GOLD DATA QUALITY CONTROL</text>
-<text x="1075" y="834" class="cardHead">FINANCIAL RECONCILIATION AUDIT</text>
-<text x="1075" y="861" class="cardSub">303 distinct source-level exceptions preserved for investigation</text>
-
-<!-- Technical notes footer -->
-<line x1="92" y1="930" x2="1508" y2="930" stroke="#E2E8F0" stroke-width="1.2"/>
-<text x="92" y="963" class="edge">EXECUTION</text>
-<text x="92" y="987" class="foot">Bronze → Silver → Gold  ·  pipeline success dependencies</text>
-<text x="600" y="963" class="edge">STORAGE &amp; PROCESSING</text>
-<text x="600" y="987" class="foot">Microsoft Fabric Lakehouse  ·  OneLake  ·  Delta Lake  ·  PySpark</text>
-<text x="1130" y="963" class="edge">ANALYTICS</text>
-<text x="1130" y="987" class="foot">Direct Lake  ·  Power BI  ·  DAX</text>
-<text x="1535" y="1045" text-anchor="end" class="foot">OLIST DATA ENGINEERING PROJECT  |  ARCHITECTURE OVERVIEW</text>
+<path d="M280 1445 V1480" stroke="#64748B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="312" y="1468" class="edge">REPORT</text>
+<rect x="90" y="1495" width="380" height="88" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
+<text x="280" y="1530" text-anchor="middle" class="heading">POWER BI REPORT</text>
+<text x="280" y="1558" text-anchor="middle" class="detail">Executive Overview</text>
 </svg>
