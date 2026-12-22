@@ -2497,18 +2497,32 @@ saved_order_items_df.printSchema()
 # META   "language_group": "synapse_pyspark"
 # META }
 
+# MARKDOWN ********************
+
+## Payments transformation and data quality
+
+This is the single Silver transformation path for payments. It standardizes payment types, casts sequence/installment fields to integers, stores payment values as `decimal(12,2)`, preserves known zero-payment classifications, and validates the natural key `order_id + payment_sequential`.
+
+Zero-value and negative-value records are classified for review rather than silently removed. Missing or malformed payment amounts and broken payment keys block the Silver write.
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
+from pyspark.sql import functions as F
 
+# Load Bronze payments and capture the source baseline
 payments_df = spark.table("bronze_payments")
+payments_source_count = payments_df.count()
 
-print("Total records:", payments_df.count())
-
+print(f"Bronze payment records: {payments_source_count:,}")
 payments_df.printSchema()
 
-display(payments_df)
-
-
 # METADATA ********************
 
 # META {
@@ -2518,77 +2532,81 @@ display(payments_df)
 
 # CELL ********************
 
-
-from pyspark.sql.functions import (
-    col, count, when, trim
-)
-
-# Check NULL and blank values
-payments_df.select([
-    count(
-        when(
-            col(c).isNull() | (trim(col(c)) == ""),
-            1
-        )
-    ).alias(c)
-    for c in payments_df.columns
-]).show(truncate=False)
-
-# Check payment types
-payments_df.groupBy("payment_type") \
-    .count() \
-    .orderBy(col("count").desc()) \
-    .show(truncate=False)
-
-# Check payment sequential distribution
-payments_df.groupBy("payment_sequential") \
-    .count() \
-    .orderBy("payment_sequential") \
-    .show(truncate=False)
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-
-from pyspark.sql.functions import (
-    col, trim, lower, count, sum as spark_sum
-)
-from pyspark.sql.types import DecimalType
-
+# Standardize payment identifiers/types and cast fields to final Silver data types
 payments_clean_df = (
     payments_df
     .withColumn(
         "order_id",
-        trim(col("order_id"))
+        F.when(
+            F.trim(F.col("order_id").cast("string")) == "",
+            F.lit(None).cast("string")
+        ).otherwise(F.trim(F.col("order_id").cast("string")))
     )
     .withColumn(
         "payment_type",
-        lower(trim(col("payment_type")))
+        F.when(
+            F.trim(F.col("payment_type").cast("string")) == "",
+            F.lit(None).cast("string")
+        ).otherwise(
+            F.lower(F.trim(F.col("payment_type").cast("string")))
+        )
     )
     .withColumn(
         "payment_sequential",
-        col("payment_sequential").cast("int")
+        F.trim(F.col("payment_sequential").cast("string")).cast("integer")
     )
     .withColumn(
         "payment_installments",
-        col("payment_installments").cast("int")
+        F.trim(F.col("payment_installments").cast("string")).cast("integer")
     )
     .withColumn(
         "payment_value",
-        col("payment_value").cast(DecimalType(12, 2))
+        F.trim(F.col("payment_value").cast("string")).cast("decimal(12,2)")
     )
+)
+
+# Assign one mutually exclusive diagnostic flag to each payment row.
+payments_clean_df = payments_clean_df.withColumn(
+    "payment_quality_flag",
+    F.when(
+        F.col("payment_value") < 0,
+        "NEGATIVE_PAYMENT_VALUE"
+    )
+    .when(
+        (F.col("payment_type") == "not_defined") &
+        (F.col("payment_value") == 0),
+        "CANCELED_ZERO_PAYMENT"
+    )
+    .when(
+        F.col("payment_type") == "not_defined",
+        "UNDEFINED_PAYMENT_TYPE"
+    )
+    .when(
+        (F.col("payment_type") == "voucher") &
+        (F.col("payment_value") == 0),
+        "ZERO_VALUE_VOUCHER"
+    )
+    .when(
+        F.col("payment_installments").isNull(),
+        "MISSING_INSTALLMENTS"
+    )
+    .when(
+        F.col("payment_installments") < 1,
+        "INVALID_INSTALLMENTS"
+    )
+    .when(
+        F.col("payment_type").isNull(),
+        "MISSING_PAYMENT_TYPE"
+    )
+    .when(
+        F.col("payment_value") == 0,
+        "ZERO_VALUE_PAYMENT"
+    )
+    .otherwise("NO_FLAG")
 )
 
 payments_clean_df.printSchema()
 
-
 # METADATA ********************
 
 # META {
@@ -2598,347 +2616,105 @@ payments_clean_df.printSchema()
 
 # CELL ********************
 
-
-from pyspark.sql.functions import when
-
-payments_clean_df.select(
-    count(
-        when(
-            col("payment_sequential").isNull(), 1
-        )
-    ).alias("invalid_payment_sequential"),
-
-    count(
-        when(
-            col("payment_installments").isNull(), 1
-        )
-    ).alias("invalid_payment_installments"),
-
-    count(
-        when(
-            col("payment_value").isNull(), 1
-        )
-    ).alias("invalid_payment_value")
-).show()
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-
-payments_clean_df.filter(
-    col("payment_type") == "not_defined"
-).show(truncate=False)
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-
-payments_clean_df.groupBy(
-    "order_id",
-    "payment_sequential"
-).count().filter(
-    col("count") > 1
-).show(20, truncate=False)
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-payments_clean_df.groupBy(
-    "payment_type"
-).count().orderBy(
-    col("count").desc()
-).show(truncate=False)
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-payments_clean_df.filter(
-    lower(trim(col("payment_type"))) == "not_defined"
-).show(truncate=False)
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-from pyspark.sql.functions import col
-
-undefined_payments = payments_clean_df.filter(
-    col("payment_type") == "not_defined"
+# Validate payment keys, casts, amounts and business-rule exceptions
+duplicate_payment_key_groups = (
+    payments_clean_df
+    .groupBy("order_id", "payment_sequential")
+    .count()
+    .filter(F.col("count") > 1)
+    .count()
 )
 
-undefined_payments.join(
-    orders_df.select("order_id", "order_status"),
-    on="order_id",
-    how="left"
-).select(
-    "order_id",
-    "payment_type",
-    "payment_value",
-    "order_status"
-).show(truncate=False)
+payment_metrics = payments_clean_df.agg(
+    F.count("*").alias("total_records"),
+    F.countDistinct("order_id", "payment_sequential").alias("distinct_payment_keys"),
+    F.sum(F.when(F.col("order_id").isNull(), 1).otherwise(0)).alias("null_order_ids"),
+    F.sum(F.when(F.col("payment_sequential").isNull(), 1).otherwise(0)).alias("null_payment_sequences"),
+    F.sum(F.when(F.col("payment_type").isNull(), 1).otherwise(0)).alias("missing_payment_types"),
+    F.sum(F.when(F.col("payment_installments").isNull(), 1).otherwise(0)).alias("missing_installments"),
+    F.sum(F.when(F.col("payment_value").isNull(), 1).otherwise(0)).alias("null_payment_values"),
+    F.sum(F.when(F.col("payment_sequential") < 1, 1).otherwise(0)).alias("non_positive_payment_sequences"),
+    F.sum(F.when(F.col("payment_installments") < 1, 1).otherwise(0)).alias("invalid_installments"),
+    F.sum(F.when(F.col("payment_value") < 0, 1).otherwise(0)).alias("negative_payments"),
+    F.sum(F.when(F.col("payment_value") == 0, 1).otherwise(0)).alias("zero_payments"),
+    F.sum(F.when(F.col("payment_value") > 0, 1).otherwise(0)).alias("positive_payments")
+).first().asDict()
 
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-from pyspark.sql.functions import when, col
-
-payments_clean_df = payments_clean_df.withColumn(
-    "payment_quality_flag",
-    when(
-        (col("payment_type") == "not_defined") &
-        (col("payment_value") == 0),
-        "CANCELED_ZERO_PAYMENT"
-    ).otherwise("VALID")
-)
-
-payments_clean_df.groupBy(
-    "payment_quality_flag"
-).count().show()
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-from pyspark.sql.functions import (
-    col, count, when, min, max, avg, sum
-)
-
-payments_clean_df.agg(
-    count("*").alias("total_records"),
-
-    min("payment_value").alias("minimum_payment"),
-
-    max("payment_value").alias("maximum_payment"),
-
-    avg("payment_value").alias("average_payment"),
-
-    sum("payment_value").alias("total_payment_value"),
-
-    count(
-        when(col("payment_value") < 0, 1)
-    ).alias("negative_payments"),
-
-    count(
-        when(col("payment_value") == 0, 1)
-    ).alias("zero_payments")
-).show(truncate=False)
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-zero_payments_df = payments_clean_df.filter(
-    col("payment_value") == 0
-)
-
-print("Zero payment records:", zero_payments_df.count())
-
-zero_payments_df.show(truncate=False)
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-zero_payments_analysis = zero_payments_df.join(
-    orders_df.select("order_id", "order_status"),
-    on="order_id",
-    how="left"
-)
-
-zero_payments_analysis.select(
-    "order_id",
-    "payment_type",
-    "payment_installments",
-    "payment_value",
-    "order_status"
-).show(truncate=False)
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-zero_order_ids = [
-    row["order_id"]
-    for row in zero_payments_df.select("order_id").distinct().collect()
-]
-
-payments_clean_df.filter(
-    col("order_id").isin(zero_order_ids)
-).orderBy(
-    "order_id", "payment_sequential"
-).show(truncate=False)
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-from pyspark.sql.functions import col, when
-
-payments_clean_df = payments_clean_df.withColumn(
-    "payment_quality_flag",
-    when(
-        (col("payment_type") == "not_defined") &
-        (col("payment_value") == 0),
-        "CANCELED_ZERO_PAYMENT"
-    ).when(
-        (col("payment_type") == "voucher") &
-        (col("payment_value") == 0),
-        "ZERO_VALUE_VOUCHER"
-    ).otherwise(
-        "NO_FLAG"
-    )
-)
-
-payments_clean_df.groupBy(
-    "payment_quality_flag"
-).count().show()
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-from pyspark.sql.functions import sum, count, when
-
-payments_clean_df.select(
-    count("*").alias("total_records"),
-    sum(when(col("order_id").isNull(), 1).otherwise(0)).alias("null_order_id"),
-    sum(when(col("payment_sequential").isNull(), 1).otherwise(0)).alias("null_payment_sequential"),
-    sum(when(col("payment_type").isNull(), 1).otherwise(0)).alias("null_payment_type"),
-    sum(when(col("payment_installments").isNull(), 1).otherwise(0)).alias("null_payment_installments"),
-    sum(when(col("payment_value").isNull(), 1).otherwise(0)).alias("null_payment_value"),
-    sum(when(col("payment_installments") < 1, 1).otherwise(0)).alias("invalid_installments"),
-    sum(when(col("payment_value") < 0, 1).otherwise(0)).alias("negative_payments")
-).show()
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-invalid_installments_df = payments_clean_df.filter(
-    col("payment_installments") < 1
-)
-
-print("Invalid installment records:", invalid_installments_df.count())
-
-invalid_installments_df.join(
-    orders_df.select("order_id", "order_status"),
-    on="order_id",
-    how="left"
-).select(
-    "order_id",
+payment_conversion_failures = {}
+for column_name in [
     "payment_sequential",
-    "payment_type",
     "payment_installments",
-    "payment_value",
-    "payment_quality_flag",
-    "order_status"
+    "payment_value"
+]:
+    source_valid_candidates = payments_df.filter(
+        F.col(column_name).isNotNull() &
+        (F.trim(F.col(column_name).cast("string")) != "")
+    ).count()
+
+    target_valid_values = payments_clean_df.filter(
+        F.col(column_name).isNotNull()
+    ).count()
+
+    payment_conversion_failures[column_name] = (
+        source_valid_candidates - target_valid_values
+    )
+
+payment_total_records = int(payment_metrics["total_records"])
+payment_null_order_ids = int(payment_metrics["null_order_ids"] or 0)
+payment_null_sequences = int(payment_metrics["null_payment_sequences"] or 0)
+
+print(f"Source rows: {payments_source_count:,}")
+print(f"Silver candidate rows: {payment_total_records:,}")
+print(f"Duplicate payment key groups: {duplicate_payment_key_groups:,}")
+print("Conversion failures:", payment_conversion_failures)
+print("Payment metrics:", {
+    key: int(value or 0)
+    for key, value in payment_metrics.items()
+    if key != "total_records"
+})
+
+print("Payment quality flag distribution:")
+payments_clean_df.groupBy("payment_quality_flag").count().orderBy(
+    F.col("count").desc()
 ).show(truncate=False)
 
-# METADATA ********************
+print("Payment type distribution:")
+payments_clean_df.groupBy("payment_type").count().orderBy(
+    F.col("count").desc()
+).show(truncate=False)
 
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
+payment_validation_failures = {}
 
-# CELL ********************
-
-from pyspark.sql.functions import col, when
-
-payments_clean_df = payments_clean_df.withColumn(
-    "payment_quality_flag",
-    when(
-        (col("payment_type") == "not_defined") &
-        (col("payment_value") == 0),
-        "CANCELED_ZERO_PAYMENT"
-    ).when(
-        (col("payment_type") == "voucher") &
-        (col("payment_value") == 0),
-        "ZERO_VALUE_VOUCHER"
-    ).when(
-        col("payment_installments") < 1,
-        "INVALID_INSTALLMENTS"
-    ).otherwise(
-        "NO_FLAG"
+if payment_total_records != payments_source_count:
+    payment_validation_failures["row_count_changed"] = (
+        payment_total_records - payments_source_count
     )
-)
+if payment_null_order_ids > 0:
+    payment_validation_failures["null_order_ids"] = payment_null_order_ids
+if payment_null_sequences > 0:
+    payment_validation_failures["null_payment_sequences"] = payment_null_sequences
+if duplicate_payment_key_groups > 0:
+    payment_validation_failures["duplicate_payment_key_groups"] = duplicate_payment_key_groups
 
-payments_clean_df.groupBy(
-    "payment_quality_flag"
-).count().show()
+for metric_name in ["null_payment_values"]:
+    metric_value = int(payment_metrics[metric_name] or 0)
+    if metric_value > 0:
+        payment_validation_failures[metric_name] = metric_value
+
+for column_name, failure_count in payment_conversion_failures.items():
+    if failure_count > 0:
+        payment_validation_failures[f"{column_name}_conversion_failures"] = failure_count
+
+if payment_validation_failures:
+    raise ValueError(
+        "Silver payments validation failed. "
+        f"Resolve these issues before writing silver_payments: {payment_validation_failures}"
+    )
+
+print(
+    "Critical payment key, row-count and monetary-value checks passed. "
+    "Business exceptions remain classified in payment_quality_flag."
+)
 
 # METADATA ********************
 
@@ -2949,33 +2725,57 @@ payments_clean_df.groupBy(
 
 # CELL ********************
 
-payments_clean_df.write.format("delta").mode("overwrite").saveAsTable(
-    "silver_payments"
+# Write Silver payments once and validate the persisted Delta table
+(
+    payments_clean_df.write
+    .format("delta")
+    .mode("overwrite")
+    .option("overwriteSchema", "true")
+    .saveAsTable("silver_payments")
 )
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
 
 silver_payments_df = spark.table("silver_payments")
 
-print("Silver payment records:", silver_payments_df.count())
+saved_payment_metrics = silver_payments_df.agg(
+    F.count("*").alias("saved_records"),
+    F.countDistinct("order_id", "payment_sequential").alias("distinct_payment_keys"),
+    F.sum(
+        F.when(
+            F.col("order_id").isNull() | F.col("payment_sequential").isNull(),
+            1
+        ).otherwise(0)
+    ).alias("null_payment_key_rows"),
+    F.sum(F.when(F.col("payment_value").isNull(), 1).otherwise(0)).alias("null_payment_values")
+).first().asDict()
 
-silver_payments_df.groupBy(
-    "payment_quality_flag"
-).count().show()
+saved_payment_records = int(saved_payment_metrics["saved_records"])
+saved_distinct_payment_keys = int(saved_payment_metrics["distinct_payment_keys"])
+saved_null_payment_keys = int(saved_payment_metrics["null_payment_key_rows"] or 0)
+saved_null_payment_values = int(saved_payment_metrics["null_payment_values"] or 0)
 
-# METADATA ********************
+if saved_payment_records != payments_source_count:
+    raise ValueError(
+        f"Persisted silver_payments row count mismatch: "
+        f"source={payments_source_count}, saved={saved_payment_records}"
+    )
 
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
+if saved_distinct_payment_keys != saved_payment_records or saved_null_payment_keys > 0:
+    raise ValueError(
+        "Persisted silver_payments failed payment-key validation: "
+        f"rows={saved_payment_records}, distinct_keys={saved_distinct_payment_keys}, "
+        f"null_key_rows={saved_null_payment_keys}"
+    )
+
+if saved_null_payment_values > 0:
+    raise ValueError(
+        f"Persisted silver_payments contains {saved_null_payment_values} null payment values."
+    )
+
+print(f"silver_payments saved and validated: {saved_payment_records:,} records")
+silver_payments_df.groupBy("payment_quality_flag").count().orderBy(
+    F.col("count").desc()
+).show(truncate=False)
+silver_payments_df.printSchema()
 
 # MARKDOWN ********************
 
