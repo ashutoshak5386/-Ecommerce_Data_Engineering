@@ -1,0 +1,83 @@
+relationship cd3f8747-c6db-06e6-f09e-12b2fcd77921
+	fromColumn: gold_fact_orders_powerbi.customer_id
+	toColumn: gold_dim_customers.customer_id
+
+relationship 7f0c3b96-5862-6a24-6c9a-e5163cf45e53
+	fromColumn: gold_fact_order_items_powerbi_enriched.customer_id
+	toColumn: gold_dim_customers.customer_id
+
+relationship 6e0205a4-7e2f-3252-3a41-51bc521cab58
+	fromColumn: gold_fact_payments_powerbi_enriched.customer_id
+	toColumn: gold_dim_customers.customer_id
+
+relationship dacc0b9b-712d-3a82-906e-ea1d0ce0acb7
+	fromColumn: gold_fact_reviews_powerbi_enriched.customer_id
+	toColumn: gold_dim_customers.customer_id
+
+relationship be1333d2-9465-e07f-11fc-c5b9cb1f213b
+	fromColumn: gold_fact_order_items_powerbi_enriched.product_id
+	toColumn: gold_dim_products.product_id
+
+relationship 4d244655-68b8-01f1-4e84-3dfcb7f97d11
+	fromColumn: gold_fact_order_items_powerbi_enriched.seller_id
+	toColumn: gold_dim_sellers.seller_id
+
+relationship 0cd05f8e-5a09-a807-8fdb-48cf503ae8cf
+	fromColumn: gold_fact_orders_powerbi.purchase_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship 9244b51e-62bd-a3d4-83d3-5f5c972fd5e3
+	fromColumn: gold_fact_order_items_powerbi_enriched.purchase_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship c85cea15-7677-683d-bd1f-0401f8e814e6
+	fromColumn: gold_fact_payments_powerbi_enriched.purchase_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship 7554e2bf-86d5-398c-20a7-e78178f8a38a
+	fromColumn: gold_fact_reviews_powerbi_enriched.purchase_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship 7f2e7701-bfeb-60d2-b063-6e6eb8f506cc
+	isActive: false
+	fromColumn: gold_fact_orders_powerbi.approval_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship b78674f9-0610-0f60-621c-91c90f472c98
+	isActive: false
+	fromColumn: gold_fact_orders_powerbi.carrier_delivery_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship ca89a382-81dc-baaf-a9ab-09b3e7e77610
+	isActive: false
+	fromColumn: gold_fact_orders_powerbi.customer_delivery_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship 5a7dffff-e6f5-73e5-c3d2-49e4002cfcf1
+	isActive: false
+	fromColumn: gold_fact_orders_powerbi.estimated_delivery_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship 8bc2888f-16df-2b97-495c-8af3b6b79afb
+	isActive: false
+	fromColumn: gold_fact_reviews_powerbi_enriched.review_creation_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship d2a6bfc7-e517-8036-369f-6a26c3de7a33
+	isActive: false
+	fromColumn: gold_fact_reviews_powerbi_enriched.review_answer_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship ac45f8fa-7dcd-d311-a89e-595a5b60270d
+	isActive: false
+	fromColumn: gold_fact_order_items_powerbi_enriched.shipping_limit_date_key
+	toColumn: gold_dim_date.date_key
+
+relationship 3ad1590f-642f-f565-0a91-542370482e5b
+	fromColumn: gold_dim_customers.customer_zip_code_prefix
+	toColumn: gold_dim_customer_geolocation.geolocation_zip_code_prefix
+
+relationship 644557f9-a47c-5b03-5556-bcbf10c0e608
+	fromColumn: gold_dim_sellers.seller_zip_code_prefix
+	toColumn: gold_dim_seller_geolocation.geolocation_zip_code_prefix
+

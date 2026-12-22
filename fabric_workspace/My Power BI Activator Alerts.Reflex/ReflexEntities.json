@@ -1,0 +1,153 @@
+[
+  {
+    "uniqueIdentifier": "770d6007-da8b-459f-8c8e-62e787de9394",
+    "payload": {
+      "name": "PowerBI Container",
+      "type": "pbiMetrics"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "d0ace2e6-bacd-41d0-8388-48a097a3528f",
+    "payload": {
+      "name": "PowerBI Metric",
+      "runSettings": {
+        "isStopped": false,
+        "executionIntervalInSeconds": 3600
+      },
+      "query": {
+        "queryString": "{\r\n  \"provider\": {},\r\n  \"metrics\": [\r\n    {\r\n      \"measure\": \"Total Sales Value\"\r\n    }\r\n  ]\r\n}"
+      },
+      "metricDefinition": "{\"name\":\"Total Sales Value\",\"definition\":{\"datasetId\":\"e3b8565e-8225-87a7-4e08-68242c9b7036\",\"aggregation\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"gold_fact_order_items_powerbi_enriched\"}},\"Property\":\"Total Sales Value\"},\"Name\":\"Total Sales Value\"},\"dimensions\":[]},\"type\":\"DatasetMetric\"}",
+      "metadata": {
+        "datasetId": "e3b8565e-8225-87a7-4e08-68242c9b7036",
+        "reportWorkspaceId": "E7BCFE1E-9493-4C40-98B5-D4DC030FE09C",
+        "reportId": "6f478dcb-177c-43ab-8dfd-d5abc0b4dc4a",
+        "visualId": "21a48b51edc82653a1f5",
+        "pageId": "0ea2c4c4fa38a626857f",
+        "measureName": "Total Sales Value",
+        "datasetWorkspaceId": "00000000-0000-0000-0000-000000000000"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "770d6007-da8b-459f-8c8e-62e787de9394"
+      }
+    },
+    "type": "powerBiSource-v1"
+  },
+  {
+    "uniqueIdentifier": "72b26076-24f9-4f39-b7ba-eb1e31e0fa9c",
+    "payload": {
+      "name": "PowerBi Report Source",
+      "parentContainer": {
+        "targetUniqueIdentifier": "770d6007-da8b-459f-8c8e-62e787de9394"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"SourceEventStep\",\"id\":\"88578a22-7af6-47df-b4ec-9680692d4bf2\",\"rows\":[{\"name\":\"SourceSelector\",\"kind\":\"SourceReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d0ace2e6-bacd-41d0-8388-48a097a3528f\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "261503fb-1029-497e-8840-b5630008c095",
+    "payload": {
+      "name": "Total Sales Value",
+      "parentContainer": {
+        "targetUniqueIdentifier": "770d6007-da8b-459f-8c8e-62e787de9394"
+      },
+      "definition": {
+        "type": "Object"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "c80ba475-841d-4289-85c0-807884a389b3",
+    "payload": {
+      "name": "___type",
+      "parentObject": {
+        "targetUniqueIdentifier": "261503fb-1029-497e-8840-b5630008c095"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "770d6007-da8b-459f-8c8e-62e787de9394"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"templateId\":\"IdentityPartAttribute\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"IdPartStep\",\"id\":\"e9f60d10-b734-4afe-8b8b-9191ef76762c\",\"rows\":[{\"name\":\"TypeAssertion\",\"kind\":\"TypeAssertion\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "84e9211f-1a58-4fab-b277-6c837016ad42",
+    "payload": {
+      "name": "___type tuple",
+      "parentObject": {
+        "targetUniqueIdentifier": "261503fb-1029-497e-8840-b5630008c095"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "770d6007-da8b-459f-8c8e-62e787de9394"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"templateId\":\"IdentityTupleAttribute\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"IdStructureStep\",\"id\":\"94579616-ca3c-417d-9f87-f04c95ed9674\",\"rows\":[{\"name\":\"IdPart\",\"kind\":\"IdPart\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"c80ba475-841d-4289-85c0-807884a389b3\"}],\"name\":\"idPart\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "04f1f6c6-3806-48b8-b6ee-aafc0fd6096a",
+    "payload": {
+      "name": "PowerBI Metric",
+      "parentObject": {
+        "targetUniqueIdentifier": "261503fb-1029-497e-8840-b5630008c095"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "770d6007-da8b-459f-8c8e-62e787de9394"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"templateId\":\"SplitEvent\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"SplitEventStep\",\"id\":\"6faf15ef-7162-4a03-a46d-b60546f237cf\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"72b26076-24f9-4f39-b7ba-eb1e31e0fa9c\"}],\"name\":\"event\"}]},{\"name\":\"FieldIdMapping\",\"kind\":\"FieldIdMapping\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"___type\"},{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"c80ba475-841d-4289-85c0-807884a389b3\"}],\"name\":\"idPart\"}]},{\"name\":\"SplitEventOptions\",\"kind\":\"EventOptions\",\"arguments\":[{\"name\":\"isAuthoritative\",\"type\":\"boolean\",\"value\":true}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "d8be3ad4-ef1f-4970-9c3c-c9b83c208e3a",
+    "payload": {
+      "name": "Total Sales Value",
+      "parentObject": {
+        "targetUniqueIdentifier": "261503fb-1029-497e-8840-b5630008c095"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "770d6007-da8b-459f-8c8e-62e787de9394"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"EventSelectStep\",\"id\":\"f52724ac-e01a-4117-bffb-2cfdda39ab3b\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"04f1f6c6-3806-48b8-b6ee-aafc0fd6096a\"}],\"name\":\"event\"}]},{\"name\":\"EventFieldSelector\",\"kind\":\"EventField\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"Total Sales Value\"}]}]},{\"name\":\"EventComputeStep\",\"id\":\"264865fb-a242-4edc-a4d0-74afbac20bb2\",\"rows\":[{\"name\":\"TypeAssertion\",\"kind\":\"TypeAssertion\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "009c4d8b-e077-40bc-ba6b-34ec67e85e69",
+    "payload": {
+      "name": "Total Sales Value Alert",
+      "parentObject": {
+        "targetUniqueIdentifier": "261503fb-1029-497e-8840-b5630008c095"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "770d6007-da8b-459f-8c8e-62e787de9394"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"AttributeTrigger\",\"templateVersion\":\"1.2.3\",\"steps\":[{\"name\":\"ScalarSelectStep\",\"id\":\"04ec7808-e285-4ad6-bcac-394092f7361f\",\"rows\":[{\"name\":\"AttributeSelector\",\"kind\":\"Attribute\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d8be3ad4-ef1f-4970-9c3c-c9b83c208e3a\"}],\"name\":\"attribute\"}]}]},{\"name\":\"ScalarDetectStep\",\"id\":\"0f896bfb-4e1c-46ba-90eb-73fc8a04f26c\",\"rows\":[{\"name\":\"AnyValueChange\",\"kind\":\"AnyValueChange\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Changes\"}]},{\"name\":\"OccurrenceOption\",\"kind\":\"EachTime\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"576fdb69-4f49-4cd9-a6b2-f959ee7e1d88\",\"rows\":[{\"name\":\"TeamsBinding\",\"kind\":\"TeamsMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"\"},{\"name\":\"recipients\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"ashu@ashutoshak5386gmail.onmicrosoft.com\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Total Sales Value Alert\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"The trigger condition has been met for your Power BI report\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"Total Sales Value\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d8be3ad4-ef1f-4970-9c3c-c9b83c208e3a\"}],\"name\":\"reference\"}]}]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

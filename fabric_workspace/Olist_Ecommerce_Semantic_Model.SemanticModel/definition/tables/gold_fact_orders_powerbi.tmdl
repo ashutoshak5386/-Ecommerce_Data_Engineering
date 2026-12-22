@@ -1,0 +1,269 @@
+table gold_fact_orders_powerbi
+	lineageTag: 19ab15b6-1119-4889-9948-de311d37c904
+	sourceLineageTag: [dbo].[gold_fact_orders_powerbi]
+
+	measure 'Total Orders' =
+			
+			DISTINCTCOUNT(
+			    'gold_fact_orders_powerbi'[order_id]
+			)
+		formatString: 0
+		lineageTag: b618c29b-e39a-4570-ad26-d6e0d6bb3590
+
+		changedProperty = Name
+
+	measure 'Late Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('gold_fact_orders_powerbi'[order_id]),
+			    'gold_fact_orders_powerbi'[delivery_status] = "LATE"
+			)
+		formatString: 0
+		lineageTag: d0455178-0149-460d-91b0-37038c9ef6e2
+
+		changedProperty = Name
+
+	measure 'Delivered Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('gold_fact_orders_powerbi'[order_id]),
+			    'gold_fact_orders_powerbi'[delivery_status]
+			        IN {"LATE", "ON_TIME_OR_EARLY"}
+			)
+		formatString: 0
+		lineageTag: f8e297ec-7c8b-422b-a645-718df1f1985a
+
+		changedProperty = Name
+
+	measure 'On-Time or Early Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('gold_fact_orders_powerbi'[order_id]),
+			    'gold_fact_orders_powerbi'[delivery_status] = "ON_TIME_OR_EARLY"
+			)
+		formatString: 0
+		lineageTag: 83f7085b-5bfb-474a-892c-2a853bcf4373
+
+		changedProperty = Name
+
+	measure 'On-Time Delivery Rate' =
+			
+			DIVIDE(
+			    [On-Time or Early Orders],
+			    [Delivered Orders],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f949f5d8-124c-4544-a0d2-dfe988ce4bf3
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Late Delivery Rate' =
+			
+			DIVIDE(
+			    [Late Orders],
+			    [Delivered Orders],
+			    0
+			)
+		lineageTag: 247da5f4-2f52-4962-bf9e-65acf2e142b2
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Delivery Days' =
+			
+			AVERAGE(
+			    'gold_fact_orders_powerbi'[delivery_days]
+			)
+		lineageTag: dde4e77f-77e5-4eee-9847-322e9ce45096
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Orders Without Recorded Delivery' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('gold_fact_orders_powerbi'[order_id]),
+			    'gold_fact_orders_powerbi'[delivery_status] = "NOT_DELIVERED"
+			)
+		formatString: 0
+		lineageTag: 4c6f9054-8bc6-4f6c-aa68-896e49135fdb
+
+		changedProperty = Name
+
+	column order_id
+		dataType: string
+		lineageTag: 734cdaca-1912-4e13-b758-cdbc458d2175
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: ca34b3e3-641f-4cb5-ab33-6110cf89ce7c
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bd87f76d-ca59-4879-8bd9-8be5bd014697
+		sourceLineageTag: purchase_date
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column approval_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d202c7c8-e147-44ea-9725-934111416739
+		sourceLineageTag: approval_date
+		summarizeBy: none
+		sourceColumn: approval_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6e34a24b-c846-4a3b-9a01-3b65d8bea60d
+		sourceLineageTag: carrier_delivery_date
+		summarizeBy: none
+		sourceColumn: carrier_delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d1d932be-b33c-422d-bd22-1717e7dad644
+		sourceLineageTag: customer_delivery_date
+		summarizeBy: none
+		sourceColumn: customer_delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 66bdea89-9511-4c14-a7a6-4a52fdcd6180
+		sourceLineageTag: estimated_delivery_date
+		summarizeBy: none
+		sourceColumn: estimated_delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 2a156c1b-60fe-4bca-b9ef-53bc775642da
+		sourceLineageTag: order_status
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_quality_flag
+		dataType: string
+		lineageTag: 11b62ce3-06ef-4d7c-a57f-8159b6661495
+		sourceLineageTag: order_quality_flag
+		summarizeBy: none
+		sourceColumn: order_quality_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: f7c843f0-8f4b-4996-97b6-b7cafbac532d
+		sourceLineageTag: delivery_days
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ce40737-6c8a-4547-abae-b246d2311efb
+		sourceLineageTag: delivery_delay_days
+		summarizeBy: sum
+		sourceColumn: delivery_delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_status
+		dataType: string
+		lineageTag: 0f74a22f-a7bf-4e4e-9e07-9f88eb91f17a
+		sourceLineageTag: delivery_status
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b142c84-8cee-4c8d-96d8-3d5a27d29430
+		sourceLineageTag: purchase_date_key
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column approval_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 675a4915-ff77-4545-88ed-cba42fcbdd59
+		sourceLineageTag: approval_date_key
+		summarizeBy: sum
+		sourceColumn: approval_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 78de771e-e22e-4b89-a741-b179fd14e649
+		sourceLineageTag: carrier_delivery_date_key
+		summarizeBy: sum
+		sourceColumn: carrier_delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f959f87-060e-4b9a-a10e-5958e0372510
+		sourceLineageTag: customer_delivery_date_key
+		summarizeBy: sum
+		sourceColumn: customer_delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 12b6affa-de35-4ebb-ae6b-97302f2feefb
+		sourceLineageTag: estimated_delivery_date_key
+		summarizeBy: sum
+		sourceColumn: estimated_delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_fact_orders_powerbi = entity
+		mode: directLake
+		source
+			entityName: gold_fact_orders_powerbi
+			schemaName: dbo
+			expressionSource: 'DirectLake - Ecommerce_Lakehouse'
+

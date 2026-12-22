@@ -1,0 +1,69 @@
+table gold_dim_sellers
+	lineageTag: 245a3d85-5e46-4cb7-a1b8-7f09bfb44d6c
+	sourceLineageTag: [dbo].[gold_dim_sellers]
+
+	column seller_id
+		dataType: string
+		lineageTag: 95e548a5-5bfa-4732-89d6-a626f451c272
+		sourceLineageTag: seller_id
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: c5cb8358-c5a2-4750-a752-91ea81bda2f9
+		sourceLineageTag: seller_zip_code_prefix
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 898b89ae-fd21-4ea0-b9e6-8ce44d01ffe9
+		sourceLineageTag: seller_city
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 33d5f850-b9bf-403a-a0c5-71420496ef9c
+		sourceLineageTag: seller_state
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_latitude
+		dataType: double
+		lineageTag: c7b832ab-b837-4390-b5d6-cea5acade380
+		sourceLineageTag: seller_latitude
+		summarizeBy: sum
+		sourceColumn: seller_latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column seller_longitude
+		dataType: double
+		lineageTag: 6ac8a3da-d5c4-4055-897f-1d8b2426eec5
+		sourceLineageTag: seller_longitude
+		summarizeBy: sum
+		sourceColumn: seller_longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_dim_sellers = entity
+		mode: directLake
+		source
+			entityName: gold_dim_sellers
+			schemaName: dbo
+			expressionSource: 'DirectLake - Ecommerce_Lakehouse'
+

@@ -1,0 +1,60 @@
+table gold_dim_customer_geolocation
+	lineageTag: 5d8eca7e-a5ef-443f-b3c2-8382633f5f8a
+	sourceLineageTag: [dbo].[gold_dim_customer_geolocation]
+
+	column geolocation_zip_code_prefix
+		dataType: string
+		lineageTag: 4c20faa6-11f2-4618-9dc0-38bcce2b4c22
+		sourceLineageTag: geolocation_zip_code_prefix
+		summarizeBy: none
+		sourceColumn: geolocation_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 556a1219-7985-487f-be9e-390a953949f8
+		sourceLineageTag: latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 42f4d5c2-5978-4146-869b-d912f2678148
+		sourceLineageTag: longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column city
+		dataType: string
+		lineageTag: 9afb1e2c-ef8f-4ba9-af90-b9d464c04520
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 5f86b915-dbe5-4d84-8b4d-40e6c4935fbb
+		sourceLineageTag: state
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_customer_geolocation = entity
+		mode: directLake
+		source
+			entityName: gold_dim_customer_geolocation
+			schemaName: dbo
+			expressionSource: 'DirectLake - Ecommerce_Lakehouse'
+

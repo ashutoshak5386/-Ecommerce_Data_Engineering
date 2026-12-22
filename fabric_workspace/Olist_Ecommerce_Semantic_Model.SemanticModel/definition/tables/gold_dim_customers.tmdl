@@ -1,0 +1,100 @@
+table gold_dim_customers
+	lineageTag: f5b05e5b-04d0-4196-8662-e396d1e448ae
+	sourceLineageTag: [dbo].[gold_dim_customers]
+
+	measure 'Total Unique Customers' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(
+			        'gold_dim_customers'[customer_unique_id]
+			    ),
+			    TREATAS(
+			        VALUES('gold_fact_orders_powerbi'[customer_id]),
+			        'gold_dim_customers'[customer_id]
+			    )
+			)
+		formatString: 0
+		lineageTag: 5971aae6-b527-497e-a598-a103bf511754
+
+		changedProperty = Name
+
+	measure 'Repeat Customers' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES('gold_dim_customers'[customer_unique_id]),
+			        CALCULATE(
+			            DISTINCTCOUNT('gold_fact_orders_powerbi'[order_id])
+			        ) > 1
+			    )
+			)
+		formatString: 0
+		lineageTag: 5433776f-9c25-487c-90ef-6a8d30d76500
+
+		changedProperty = Name
+
+	measure 'Repeat Customer Rate' =
+			
+			DIVIDE(
+			    [Repeat Customers],
+			    [Total Unique Customers],
+			    0
+			)
+		lineageTag: 40ebd7ec-aae9-4afb-82ba-d1237b2750a8
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_id
+		dataType: string
+		lineageTag: 998896b1-cc79-4acb-9137-799b92d0249e
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 94ac548e-eda0-4766-9cd8-21413298f081
+		sourceLineageTag: customer_unique_id
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: string
+		lineageTag: e2acfec3-f023-468f-9754-f372f59894e6
+		sourceLineageTag: customer_zip_code_prefix
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: f19b1b17-0856-4e57-b8ba-a99c4b05122e
+		sourceLineageTag: customer_city
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: b27a4c54-7d58-42db-93c4-508068ace1ea
+		sourceLineageTag: customer_state
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_customers = entity
+		mode: directLake
+		source
+			entityName: gold_dim_customers
+			schemaName: dbo
+			expressionSource: 'DirectLake - Ecommerce_Lakehouse'
+

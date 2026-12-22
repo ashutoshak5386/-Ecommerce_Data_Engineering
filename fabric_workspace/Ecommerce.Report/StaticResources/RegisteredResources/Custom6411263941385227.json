@@ -1,0 +1,21 @@
+{
+  "name": "Custom",
+  "textClasses": {
+    "label": {
+      "fontFace": "Arial",
+      "color": "#000000"
+    },
+    "title": {
+      "fontFace": "Arial",
+      "color": "#000000"
+    },
+    "callout": {
+      "fontFace": "Arial",
+      "color": "#000000"
+    },
+    "header": {
+      "fontFace": "Arial",
+      "color": "#000000"
+    }
+  }
+}
