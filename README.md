@@ -38,7 +38,7 @@ This project demonstrates a practical lakehouse workflow that:
 The architecture separates **pipeline orchestration** from the **Lakehouse data flow**. The pipeline runs the three notebooks sequentially, with each downstream activity dependent on the previous activity succeeding.
 
 <p align="center">
- <img src="docs/architecture.png" alt="Olist Microsoft Fabric architecture" width="100%" />
+ <img src="docs/olist_ecommerce_fabric_architecture.png" alt="Olist Microsoft Fabric architecture" width="100%" />
 </p>
 
 <details>
