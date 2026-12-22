@@ -1,0 +1,156 @@
+table gold_fact_reviews_powerbi_enriched
+	lineageTag: d14c35e3-cc43-437c-855c-f6524e3af1ec
+	sourceLineageTag: [dbo].[gold_fact_reviews_powerbi_enriched]
+
+	measure 'Average Reviews per Reviewed Order' =
+			
+			DIVIDE(
+			    COUNTROWS('gold_fact_reviews_powerbi_enriched'),
+			    DISTINCTCOUNT(
+			        'gold_fact_reviews_powerbi_enriched'[order_id]
+			    ),
+			    0
+			)
+		lineageTag: 9b2579b6-b604-4400-8fc0-17328548a0a6
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Review Response Days' =
+			
+			AVERAGEX(
+			    FILTER(
+			        'gold_fact_reviews_powerbi_enriched',
+			        NOT ISBLANK(
+			            'gold_fact_reviews_powerbi_enriched'[review_creation_date]
+			        )
+			        &&
+			        NOT ISBLANK(
+			            'gold_fact_reviews_powerbi_enriched'[review_answer_date]
+			        )
+			    ),
+			    DATEDIFF(
+			        'gold_fact_reviews_powerbi_enriched'[review_creation_date],
+			        'gold_fact_reviews_powerbi_enriched'[review_answer_date],
+			        DAY
+			    )
+			)
+		lineageTag: b2ae1951-a629-40ed-9e5e-ff6874d2fd62
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_id
+		dataType: string
+		lineageTag: 3609d843-007f-4e28-b3a6-7c7c343abd82
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_id
+		dataType: string
+		lineageTag: 6f6008f9-56a1-404c-9ede-d0638787ba89
+		sourceLineageTag: review_id
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: e19e00d8-1a62-4648-883c-8daf7d879b11
+		sourceLineageTag: review_score
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_title
+		dataType: string
+		lineageTag: 825ef17b-d892-49b2-bcfb-95079bc5fcac
+		sourceLineageTag: review_comment_title
+		summarizeBy: none
+		sourceColumn: review_comment_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_message
+		dataType: string
+		lineageTag: bca10dac-125b-4561-a0e9-20224163fd42
+		sourceLineageTag: review_comment_message
+		summarizeBy: none
+		sourceColumn: review_comment_message
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 67084973-7a44-47ab-a7bf-edf24e24616a
+		sourceLineageTag: review_creation_date
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_answer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 973dc021-afd0-4dda-b31e-3784bab6c1e4
+		sourceLineageTag: review_answer_date
+		summarizeBy: none
+		sourceColumn: review_answer_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f54db5fc-f0e1-42d2-91ed-4440a9976b59
+		sourceLineageTag: review_creation_date_key
+		summarizeBy: sum
+		sourceColumn: review_creation_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_answer_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: eb48d3e8-9921-4226-b858-829f95d6e5c1
+		sourceLineageTag: review_answer_date_key
+		summarizeBy: sum
+		sourceColumn: review_answer_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 7603cca4-2850-48f5-bab7-6583b5ab70ec
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cb6fac3-b3a7-40a0-a92d-6c29116d43cb
+		sourceLineageTag: purchase_date_key
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_fact_reviews_powerbi_enriched = entity
+		mode: directLake
+		source
+			entityName: gold_fact_reviews_powerbi_enriched
+			schemaName: dbo
+			expressionSource: 'DirectLake - Ecommerce_Lakehouse'
+

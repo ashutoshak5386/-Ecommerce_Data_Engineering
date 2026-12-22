@@ -1,0 +1,126 @@
+table gold_dim_products
+	lineageTag: 39bc40c7-c629-42ac-b3df-115a93d5a658
+	sourceLineageTag: [dbo].[gold_dim_products]
+
+	column product_category_name
+		dataType: string
+		lineageTag: 85f82e32-e5c5-4492-8d07-3bba599a5a54
+		sourceLineageTag: product_category_name
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 7edf6a39-5948-40a0-aaef-838407c2fb30
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name_length
+		dataType: int64
+		formatString: 0
+		lineageTag: d2377c2b-773d-41a4-aca3-e9a586880046
+		sourceLineageTag: product_name_length
+		summarizeBy: none
+		sourceColumn: product_name_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_description_length
+		dataType: int64
+		formatString: 0
+		lineageTag: ef49cee9-3c55-4a24-831c-96be210d6d79
+		sourceLineageTag: product_description_length
+		summarizeBy: none
+		sourceColumn: product_description_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_photos_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e9cfe4c-5448-481a-a462-24af45021946
+		sourceLineageTag: product_photos_qty
+		summarizeBy: none
+		sourceColumn: product_photos_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_weight_g
+		dataType: int64
+		formatString: 0
+		lineageTag: 0aaa9543-ea14-4961-b9c2-e17005af8c29
+		sourceLineageTag: product_weight_g
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d160ecf-c5d5-4efe-996e-6a68b314c4a1
+		sourceLineageTag: product_length_cm
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: a9e3e24c-db28-4fe2-8cc3-f90e876ed903
+		sourceLineageTag: product_height_cm
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: cb2471f5-a2d0-4db7-91c3-a148332cd316
+		sourceLineageTag: product_width_cm
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_quality_flag
+		dataType: string
+		lineageTag: b3692230-700b-40c2-9683-64aa6b1b83f0
+		sourceLineageTag: product_quality_flag
+		summarizeBy: none
+		sourceColumn: product_quality_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: 7137ad05-238a-4838-86ea-cec492af6d8e
+		sourceLineageTag: product_category_name_english
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_mapping_status
+		dataType: string
+		lineageTag: e8d3577d-040c-4a66-a076-66c8d1d43df6
+		sourceLineageTag: category_mapping_status
+		summarizeBy: none
+		sourceColumn: category_mapping_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_products = entity
+		mode: directLake
+		source
+			entityName: gold_dim_products
+			schemaName: dbo
+			expressionSource: 'DirectLake - Ecommerce_Lakehouse'
+

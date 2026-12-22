@@ -1,0 +1,234 @@
+table gold_fact_order_items_powerbi_enriched
+	lineageTag: b69ded1b-da6a-4aa8-ae9b-cd41ac2bafe4
+	sourceLineageTag: [dbo].[gold_fact_order_items_powerbi_enriched]
+
+	measure 'Total Product Revenue' =
+			
+			SUM(
+			    'gold_fact_order_items_powerbi_enriched'[price]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 7d656f93-5b14-4d62-b1b4-c52a4fb0ab86
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Freight' =
+			
+			SUM(
+			    'gold_fact_order_items_powerbi_enriched'[freight_value]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 781dd208-38ad-4eba-930e-dc1967f70603
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Sales Value' =
+			
+			[Total Product Revenue] + [Total Freight]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 2be59b58-042b-4900-97ed-84a1c665e14f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Items Sold' =
+			
+			SUM(
+			    'gold_fact_order_items_powerbi_enriched'[item_quantity]
+			)
+		formatString: 0
+		lineageTag: f726f538-842f-40fc-bd52-448e96c41e17
+
+		changedProperty = Name
+
+	measure 'Orders with Items' =
+			
+			DISTINCTCOUNT(
+			    'gold_fact_order_items_powerbi_enriched'[order_id]
+			)
+		formatString: 0
+		lineageTag: 1f65c035-c008-4231-ab3a-e3d76240c5ac
+
+		changedProperty = Name
+
+	measure 'Average Order Value' =
+			
+			DIVIDE(
+			    [Total Product Revenue],
+			    [Orders with Items],
+			    0
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1d561baf-d2d6-40c0-af7c-1b27ce2fd1c9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Payment Value' =
+			
+			SUM(
+			    'gold_fact_payments_powerbi_enriched'[payment_value]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 595c30e6-d552-4f8e-965e-bf929e1c3e68
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Average Review Score' =
+			
+			AVERAGE(
+			    'gold_fact_reviews_powerbi_enriched'[review_score]
+			)
+		lineageTag: a0194e5d-16da-41f3-b2dc-182f89fdcee1
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_id
+		dataType: string
+		lineageTag: 58b2e89a-7362-426e-8980-d1ad1a539c97
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6efc5305-9f2d-4174-a09a-da7052551e11
+		sourceLineageTag: order_item_id
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: e5c96df3-deb2-4353-91f3-e8c4131c259d
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: f7982912-786d-4804-a481-d03899d86655
+		sourceLineageTag: seller_id
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cfcd813f-9e21-4ef3-b15f-e242e634b610
+		sourceLineageTag: shipping_limit_date
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a24188ad-0928-46f2-a7e9-e4a83a549249
+		sourceLineageTag: price
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column freight_value
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7c010312-0c93-436e-b0cf-c6914f7f9ad0
+		sourceLineageTag: freight_value
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column total_item_value
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: cd6a2065-cde0-4210-b61b-3c2891216a3b
+		sourceLineageTag: total_item_value
+		summarizeBy: sum
+		sourceColumn: total_item_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column item_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 76e6f8c3-bc75-47bd-90ea-e289c9b98ca6
+		sourceLineageTag: item_quantity
+		summarizeBy: sum
+		sourceColumn: item_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 444eba63-a3fc-4e32-8b20-6eed519247c1
+		sourceLineageTag: shipping_limit_date_key
+		summarizeBy: sum
+		sourceColumn: shipping_limit_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: d8dc179a-64df-42aa-8b27-5c16e53ca2d9
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c3f24f5-cfa6-4bb3-b503-6a33584017fb
+		sourceLineageTag: purchase_date_key
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_fact_order_items_powerbi_enriched = entity
+		mode: directLake
+		source
+			entityName: gold_fact_order_items_powerbi_enriched
+			schemaName: dbo
+			expressionSource: 'DirectLake - Ecommerce_Lakehouse'
+

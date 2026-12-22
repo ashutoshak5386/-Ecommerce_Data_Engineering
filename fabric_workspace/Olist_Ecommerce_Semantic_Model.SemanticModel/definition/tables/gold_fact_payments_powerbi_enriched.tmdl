@@ -1,0 +1,107 @@
+table gold_fact_payments_powerbi_enriched
+	lineageTag: 8ced70d3-ffc9-497c-a51f-d8590a5a481f
+	sourceLineageTag: [dbo].[gold_fact_payments_powerbi_enriched]
+
+	measure 'Average Payment per Order' =
+			
+			DIVIDE(
+			    [Total Payment Value],
+			    DISTINCTCOUNT(
+			        'gold_fact_payments_powerbi_enriched'[order_id]
+			    ),
+			    0
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 0e95535c-b603-4a00-8991-2956e2e76ae9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column order_id
+		dataType: string
+		lineageTag: 06c80fd3-4055-4753-9c50-9b0199d55417
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_sequential
+		dataType: int64
+		formatString: 0
+		lineageTag: d167a37b-4973-414a-9049-a656fc473ad0
+		sourceLineageTag: payment_sequential
+		summarizeBy: sum
+		sourceColumn: payment_sequential
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 5e06dda6-c011-44f7-9fb1-c762224e7378
+		sourceLineageTag: payment_type
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 72d07b04-e5b8-47ee-8540-6d368907b0b9
+		sourceLineageTag: payment_installments
+		summarizeBy: sum
+		sourceColumn: payment_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_value
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 848ba897-1ddd-4669-b4d5-044dfbefc362
+		sourceLineageTag: payment_value
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column payment_quality_flag
+		dataType: string
+		lineageTag: c64e9f16-bc52-4f5c-ba60-af94fec19481
+		sourceLineageTag: payment_quality_flag
+		summarizeBy: none
+		sourceColumn: payment_quality_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: f959818d-b95e-4372-b88e-439e3b7a55b1
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e32ba70-67e3-42f8-a498-6d8d6eaf426b
+		sourceLineageTag: purchase_date_key
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_fact_payments_powerbi_enriched = entity
+		mode: directLake
+		source
+			entityName: gold_fact_payments_powerbi_enriched
+			schemaName: dbo
+			expressionSource: 'DirectLake - Ecommerce_Lakehouse'
+
