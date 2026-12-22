@@ -2,6 +2,10 @@
 
 An end-to-end data engineering and analytics project built with **Microsoft Fabric**, **PySpark**, **Delta Lake**, and **Power BI**. The project transforms Olist's Brazilian e-commerce data through a Bronze → Silver → Gold architecture, orchestrates the workloads with a Fabric pipeline, and exposes curated data through a Direct Lake semantic model and Power BI report.
 
+<p align="center">
+ <img src="docs/report.png" alt="Olist Microsoft Fabric architecture" width="100%" />
+</p>
+
 > **Project status:** Core ETL implementation, orchestration, semantic model, report, financial reconciliation, and Gold-layer primary-key QA have been completed and validated in Microsoft Fabric.
 
 ## Table of contents
